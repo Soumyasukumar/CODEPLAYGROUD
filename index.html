@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeonForge — Live Code Playground</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <h1 class="title">Neon<span>Forge</span></h1>
+            <p class="subtitle">Write code, see the result instantly</p>
+        </div>
+        <div class="header-actions">
+            <button id="run-btn" class="btn-neon btn-primary" type="button" title="Run code now (Ctrl + Enter)">
+                &#9654; Run
+            </button>
+            <button id="share-btn" class="btn-neon btn-share" type="button" title="Compress code into a shareable URL">
+                Share
+            </button>
+            <button id="download-btn" class="btn-neon btn-download" type="button"
+                title="Download project as a standalone HTML file">
+                &#8681; HTML
+            </button>
+            <button id="reset-btn" class="btn-neon btn-secondary" type="button" title="Reset to starter code">
+                Reset
+            </button>
+            <button id="help-btn" class="btn-neon btn-icon" type="button" title="Open Quick Guide"
+                aria-label="Open Quick Guide">
+                ?
+            </button>
+        </div>
+    </header>
+
+    <!-- URL Length Warning Banner -->
+    <div id="url-warning" class="warning-banner" role="alert" hidden>
+        <span id="url-warning-text"></span>
+        <button id="dismiss-warning-btn" class="warning-close" type="button" aria-label="Dismiss warning">
+            &times;
+        </button>
+    </div>
+
+    <main id="workspace" class="workspace">
+        <!-- Left Panel: Monaco Code Editor -->
+        <section id="editor-panel" class="panel editor-panel" aria-label="Code Editors">
+            <div class="panel-bar tabs" role="tablist">
+                <button class="tab-btn active" role="tab" aria-selected="true" data-lang="html">
+                    <span class="dot"></span> HTML
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-lang="css">
+                    <span class="dot"></span> CSS
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-lang="javascript">
+                    <span class="dot"></span> JS
+                </button>
+            </div>
+
+            <div id="editor-container" class="editor-container"></div>
+        </section>
+
+        <!-- Draggable Split Divider -->
+        <div id="workspace-resizer" class="resizer" role="separator" aria-orientation="vertical"
+            aria-label="Drag to resize editor and preview panels" tabindex="0">
+            <span class="resizer-grip"></span>
+        </div>
+
+        <!-- Right Column: Sandboxed Live Preview + Console -->
+        <div id="right-column" class="right-column">
+            <section class="panel preview-panel" aria-label="Live Preview">
+                <div class="panel-bar preview-bar">
+                    <span class="live-indicator">
+                        <span class="pulse-dot"></span> Live Preview
+                    </span>
+
+                    <div class="viewport-controls" role="group" aria-label="Preview screen size">
+                        <button class="viewport-btn active" type="button" data-viewport="desktop" aria-pressed="true"
+                            title="Desktop view (100%)">
+                            Desktop
+                        </button>
+                        <button class="viewport-btn" type="button" data-viewport="tablet" aria-pressed="false"
+                            title="Tablet view (768px)">
+                            Tablet
+                        </button>
+                        <button class="viewport-btn" type="button" data-viewport="mobile" aria-pressed="false"
+                            title="Mobile view (375px)">
+                            Mobile
+                        </button>
+                    </div>
+
+                    <span id="status-badge" class="status-badge">Ready</span>
+                </div>
+
+                <div id="preview-stage" class="preview-stage" data-viewport="desktop">
+                    <iframe id="preview-frame" title="Live Code Output" sandbox="allow-scripts"></iframe>
+                </div>
+            </section>
+
+            <section class="panel console-panel" aria-label="Console Output">
+                <div class="panel-bar console-bar">
+                    <div class="console-title">
+                        <span class="console-icon">&gt;_</span>
+                        <span>Console</span>
+                        <span id="console-count" class="console-count">0</span>
+                    </div>
+                    <button id="clear-console-btn" class="btn-mini" type="button" title="Clear console logs">
+                        Clear
+                    </button>
+                </div>
+                <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Welcome Guide Modal -->
+    <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-title"
+        hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="welcome-title">Welcome to Neon<span>Forge</span></h2>
+                <button id="close-modal-x" class="modal-close" type="button" aria-label="Close guide">&times;</button>
+            </div>
+            <ol class="guide-steps">
+                <li><span class="step-num">1</span> Edit the code</li>
+                <li><span class="step-num">2</span> See it update live.</li>
+                <li><span class="step-num">3</span> Click Share.</li>
+            </ol>
+            <button id="start-coding-btn" class="btn-neon btn-primary modal-cta" type="button">
+                Start Coding
+            </button>
+        </div>
+    </div>
+
+    <!-- Load lz-string BEFORE Monaco's AMD loader so window.LZString attaches globally -->
+    <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.58.0/min/vs/loader.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
